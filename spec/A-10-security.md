@@ -160,7 +160,7 @@ Two cases are not benign:
 Source: `core/blockchain.go:1778-1792`, `core/state_processor.go:60-107`
 Observable: state
 
-[WBFT-SEC-081] After a bad block at height `h`, a conforming node MUST NOT PREPARE or COMMIT the bad block again at height `h` (it rejects it at PRE-PREPARE and drops it as prepared block on round change). In the reference this protection lasts while the bad-block record is retained (the 10 highest-numbered records, `A-09` WBFT-APP-004).
+[WBFT-SEC-081] After a bad block at height `h`, a conforming node MUST NOT PREPARE or COMMIT the bad block again at height `h` (it rejects it at PRE-PREPARE and drops it as prepared block on round change). In the reference this protection lasts while the bad-block record is retained (the 10 highest-numbered records, `A-09` WBFT-APP-004). The reference reads the record only when it verifies a PRE-PREPARE and on round change, so a node that accepted the proposal before the record was written can still send its PREPARE and COMMIT for it in that view.
 Source: `consensus/wbft/backend/backend.go:266-270`, `consensus/wbft/core/core.go:278-286`
 Observable: network
 

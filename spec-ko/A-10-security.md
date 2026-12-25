@@ -164,7 +164,7 @@ PRE-PREPARE 검증은 proposal 을 실행하지 않는다 (`A-09 §4.6`). 그래
 Source: `core/blockchain.go:1778-1792`, `core/state_processor.go:60-107`
 Observable: state
 
-[WBFT-SEC-081] 높이 `h` 에서 bad block 이 생긴 뒤, 적합한 노드는 높이 `h` 에서 그 bad block 을 다시 PREPARE 하거나 COMMIT 해서는 안 된다. 노드는 PRE-PREPARE 에서 그 block 을 거부하고, round change 때 그 block 을 prepared block 에서 버린다. 참조 구현에서 이 보호는 bad block 기록이 남아 있는 동안에만 유지되며, 참조 구현은 번호가 가장 큰 기록 10 개만 남긴다 (`A-09` WBFT-APP-004).
+[WBFT-SEC-081] 높이 `h` 에서 bad block 이 생긴 뒤, 적합한 노드는 높이 `h` 에서 그 bad block 을 다시 PREPARE 하거나 COMMIT 해서는 안 된다. 노드는 PRE-PREPARE 에서 그 block 을 거부하고, round change 때 그 block 을 prepared block 에서 버린다. 참조 구현에서 이 보호는 bad block 기록이 남아 있는 동안에만 유지되며, 참조 구현은 번호가 가장 큰 기록 10 개만 남긴다 (`A-09` WBFT-APP-004). 참조 구현은 이 기록을 PRE-PREPARE 를 검증할 때와 round change 때에만 읽는다. 그래서 기록이 생기기 전에 그 proposal 을 수락한 노드는 그 view 에서 그 block 에 대한 PREPARE 와 COMMIT 을 여전히 보낼 수 있다.
 Source: `consensus/wbft/backend/backend.go:266-270`, `consensus/wbft/core/core.go:278-286`
 Observable: network
 
