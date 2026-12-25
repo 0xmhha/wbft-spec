@@ -271,7 +271,7 @@ PRE-PREPARE 검증은 block 을 실행하지 않으므로(§4.6), block 은 COMM
 4. 그 height 는 다른 block 으로 다시 decide 된다.
 5. bad block 을 만든 노드가 정직하고 그 block 을 스스로 finalize 했다면, 그 노드는 이미 자기 state 와 함께 block 을 저장했고(§5.1 의 경로) head 를 올렸다. 이런 일은 그 노드의 만들기 결과와 다른 노드들의 import 결과가 어긋날 때에만 가능하다(예: 비결정적 실행). 그 노드는 그 height 의 새 decide 에 더 이상 참여하지 않는다(`A-10 §9`). byzantine proposer 가 만든 bad block 은 모든 정직한 노드를 옛 head 에 남긴다. PRE-PREPARE 검증이 block 을 실행하지 않으므로, bad block 은 보통 이렇게 byzantine proposer 에게서 생길 것으로 예상된다.
 
-[WBFT-APP-100] finalize 된 block 의 import 가 실패한 뒤, consensus 는 같은 height 에서 그 block 을 다시 decide 해서는 안 되고, 반드시 round timer 가 시작한 ROUND-CHANGE 로 그 height 를 이어 가야 한다.
+[WBFT-APP-100] finalize 된 block 의 import 가 실패한 뒤, consensus 는 같은 height 에서 그 block 을 다시 decide 해서는 안 되고, 반드시 round timer 가 시작한 ROUND-CHANGE 로 그 height 를 이어 가야 한다. 참조 구현은 PRE-PREPARE 를 검증할 때와 다음 round 를 시작할 때 bad block 기록을 읽고, 투표를 처리할 때는 읽지 않는다. 그래서 노드가 기록이 생기기 전에 수락한 proposal 은 그 view 의 투표를 여전히 받을 수 있다.
 Source: `consensus/wbft/core/core.go:250-263, 277-296`, `consensus/wbft/backend/backend.go:266-270`
 Observable: network, log
 

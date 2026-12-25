@@ -263,7 +263,7 @@ A block can collect a COMMIT quorum and then fail execution, because PRE-PREPARE
 4. The height is decided again with a different block.
 5. If the node that built the bad block is honest and finalized it itself (possible only when its building and the others' import disagree, e.g. non-deterministic execution), it has already stored the block with its own state (path of §5.1) and advanced its head; it no longer takes part in the new decision for that height (`A-10 §9`). A bad block built by a byzantine proposer (the expected case: PRE-PREPARE validation does not execute) leaves all honest nodes at the old head.
 
-[WBFT-APP-100] After a finalized block fails import, consensus MUST NOT decide that block again at the same height and MUST continue the height through ROUND-CHANGE started by its round timer.
+[WBFT-APP-100] After a finalized block fails import, consensus MUST NOT decide that block again at the same height and MUST continue the height through ROUND-CHANGE started by its round timer. The reference reads the bad-block record when it verifies a PRE-PREPARE and when it starts the next round, and not when it handles votes: a proposal that a node accepted before the record was written can still get the votes of its view.
 Source: `consensus/wbft/core/core.go:250-263, 277-296`, `consensus/wbft/backend/backend.go:266-270`
 Observable: network, log
 
